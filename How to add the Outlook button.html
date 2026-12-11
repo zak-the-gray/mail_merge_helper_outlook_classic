@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mail Merge Helper - add the Outlook button</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 24px; color: #1f2933; line-height: 1.55; }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  h2 { font-size: 19px; margin-top: 34px; border-bottom: 1px solid #e3e7ec; padding-bottom: 6px; }
+  .ok { background: #e8f4ea; border-left: 4px solid #2e7d32; padding: 12px 16px; border-radius: 4px; }
+  .note { background: #f3f6f9; border-left: 4px solid #0078d4; padding: 10px 16px; border-radius: 4px; font-size: 14px; }
+  ol li { margin-bottom: 10px; }
+  code, .path { background: #f1f3f5; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; font-size: 14px; }
+  b.ui { background: #eef2f6; border: 1px solid #d5dbe1; border-radius: 3px; padding: 0 5px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>Mail Merge Helper for Outlook (classic)</h1>
+<p class="ok"><b>Before you start:</b> double-click <b>Install.bat</b> in the Mail Merge Helper folder (once).
+It puts the tool in a fixed place that the Outlook button opens, and adds Start menu and Desktop shortcuts.</p>
+
+<h2>Add a Mail Merge Helper button to Outlook's ribbon</h2>
+<p>This takes about 2 minutes and is done once. It needs Outlook (classic) for Windows.</p>
+
+<ol>
+  <li><b>Allow macros in Outlook.</b><br>
+    <b class="ui">File</b> &gt; <b class="ui">Options</b> &gt; <b class="ui">Trust Center</b> &gt;
+    <b class="ui">Trust Center Settings...</b> &gt; <b class="ui">Macro Settings</b> &gt;
+    choose <b>Notifications for all macros</b>. Click OK, then <b>close and reopen Outlook</b>.</li>
+
+  <li><b>Import the button's macro.</b><br>
+    In Outlook press <b class="ui">Alt</b> + <b class="ui">F11</b>. In the window that opens:
+    <b class="ui">File</b> &gt; <b class="ui">Import File...</b>, paste this address in the file name box and click Open:<br>
+    <span class="path">%LOCALAPPDATA%\MailMergeHelper\OutlookRibbonButton.bas</span><br>
+    Then click the <b>Save</b> icon and close that window.</li>
+
+  <li><b>Add the button to the ribbon.</b><br>
+    <b class="ui">File</b> &gt; <b class="ui">Options</b> &gt; <b class="ui">Customize Ribbon</b>.
+    <ul>
+      <li>In the right-hand list, click <b>Home (Mail)</b>, then <b class="ui">New Group</b>.
+          Click <b class="ui">Rename...</b> and call it <i>Mail Merge</i>.</li>
+      <li>In the left-hand list, set <i>Choose commands from</i> to <b>Macros</b>,
+          select <b>Project1.MailMergeHelper</b> and click <b class="ui">Add &gt;&gt;</b>.</li>
+      <li>Click <b class="ui">Rename...</b>, type <i>Mail Merge Helper</i>, pick an icon, and click OK twice.</li>
+    </ul>
+    The button is now on the <b>Home</b> tab.</li>
+
+  <li><b>When Outlook starts</b>, it may ask whether to enable macros. Click <b>Enable Macros</b>.</li>
+</ol>
+
+<p class="note"><b>To remove it later:</b> in Outlook, File &gt; Options &gt; Customize Ribbon &gt; right-click your
+<i>Mail Merge</i> group &gt; Remove. To uninstall the tool, double-click <b>Uninstall.bat</b>.</p>
+
+<h2>Quick start</h2>
+<ol>
+  <li><b>Send FROM</b>: pick or type the address to send from, and click <i>Save address</i> to keep it.</li>
+  <li><b>Template email</b>: write the email in Outlook with placeholders like <code>{{FirstName}}</code>,
+      save it (Ctrl+S) so it goes to Drafts, then pick it in the list.</li>
+  <li><b>Recipients</b>: paste or type them in the sheet, or load an Excel / CSV file.
+      Attachments: put the full file path in the <i>Attachment</i> column.</li>
+  <li><b>Send</b>: click <i>Send me a test</i> first, then <i>Create drafts only</i> or <i>Send all</i>.</li>
+</ol>
+
+</body>
+</html>

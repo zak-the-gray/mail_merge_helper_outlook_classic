@@ -1,0 +1,7 @@
+# Keep Windows files exactly as they are (CRLF line endings)
+*.bat  -text
+*.ps1  -text
+*.bas  -text
+*.html -text
+*.xlsx binary
+*.ico  binary
