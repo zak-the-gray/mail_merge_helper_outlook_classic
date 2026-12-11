@@ -8,6 +8,15 @@ It is built for people who manage **several mailboxes or sender addresses**, for
 `events@`, `admissions@`, `research@` and their own address. They need to send the same personalised
 message to many people from one of those addresses, which Word's mail merge cannot do.
 
+![Mail Merge Helper: sending in progress (example data)](screenshots/sending-in-progress.png)
+*Sending in progress (example data): 6 recipients, each with their own attachment, sent from a shared address.*
+
+<details>
+<summary>Empty window</summary>
+
+![Mail Merge Helper main window](screenshots/main-window.png)
+</details>
+
 > **Limitation:** works only with **Outlook (classic) for Windows** (Microsoft 365 / Office 2016+).
 > It does not work with the *new Outlook for Windows*, Outlook on the web, or Outlook for Mac.
 
@@ -117,6 +126,7 @@ Files attached to the template draft go to **everyone**. Files in the `Attachmen
 | `How to add the Outlook button.html` | Step-by-step guide for the ribbon button |
 | `Mail Merge Recipients.xlsx` | Optional Excel template for the recipient list |
 | `MailMergeHelper.ico` | Icon |
+| `screenshots/` | Images used in this README |
 
 ## Privacy
 
