@@ -128,3 +128,7 @@ Saved sender addresses are stored only in `%APPDATA%\MailMergeHelper\senders.txt
 - Microsoft 365 limits how many messages you can send per minute and per day. Keep a delay of a couple of seconds between emails.
 - Sent copies of emails sent from a shared mailbox normally go to *your* Sent Items, the same as when sending by hand.
 - If your organisation blocks PowerShell scripts or macros, ask IT to allow this tool.
+
+## License
+
+[MIT](LICENSE): free to use, modify and share, provided the copyright notice is kept. Provided "as is", without warranty.
