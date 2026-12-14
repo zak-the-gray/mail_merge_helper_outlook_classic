@@ -272,9 +272,10 @@ function Check-Template {
     }
     $problems = @()
     $html = if ($t.BodyFormat -eq 2) { $t.HTMLBody } else { '' }
+    $htmlKeys = @([regex]::Matches($html, $PH) | ForEach-Object { Norm $_.Groups[1].Value })
     foreach ($u in $used) {
         if ($script:table -and -not (Find-Column $u)) { $problems += "{{$u}} has no matching column" }
-        elseif ($html -and ($t.Subject -notlike "*{{$u}}*") -and ($html -notlike "*{{$u}}*")) { $problems += "{{$u}} is broken by formatting - retype it in one go" }
+        elseif ($html -and ($t.Subject -notlike "*{{$u}}*") -and -not ($htmlKeys -contains (Norm $u))) { $problems += "{{$u}} could not be found in the email's formatting - retype it in one go" }
     }
     if ($problems.Count) { $lblCheck.ForeColor = 'DarkRed'; $lblCheck.Text = 'Check template: ' + ($problems -join ';  ') }
     else { $lblCheck.ForeColor = 'DarkGreen'; $lblCheck.Text = 'Template OK - uses ' + (($used | ForEach-Object { "{{$_}}" }) -join ' ') }
@@ -284,7 +285,9 @@ function Check-Template {
 #  Merge & send
 # ---------------------------------------------------------------------
 # {{First Name}}, {{FirstName}}, {{first_name}} all match the column "First Name"
-function Norm([string]$t) { return ($t -replace '&nbsp;', '' -replace '[\s_\-]', '').ToLower() }
+# Placeholder, tolerant of the hidden formatting Outlook adds (spell-check / language tags), e.g. {{<span class=SpellE>FirstName</span>}}
+$PH = '\{(?:<[^>]*>)*\{((?:[^{}<]|<[^>]*>)+?)\}(?:<[^>]*>)*\}'
+function Norm([string]$t) { return ($t -replace '<[^>]*>', '' -replace '&nbsp;', '' -replace '[\s_\-]', '').ToLower() }
 function Find-Column([string]$placeholder) {
     if (-not $script:table) { return $null }
     $k = Norm $placeholder
@@ -302,7 +305,7 @@ $Evaluator = [System.Text.RegularExpressions.MatchEvaluator] {
 function Merge-Text([string]$text, [bool]$html) {
     if ([string]::IsNullOrEmpty($text)) { return $text }
     $script:encode = $html
-    return [regex]::Replace($text, '\{\{(.+?)\}\}', $Evaluator)
+    return [regex]::Replace($text, $PH, $Evaluator)
 }
 
 function Replace-Tag([string]$text, [string]$tag, [string]$val) {
@@ -331,7 +334,7 @@ function New-MergedMail($tmpl, $row, [string]$from, [string]$testTo) {
         $script:mergeRow = $row
         $subj = Merge-Text $subj $false
         $body = Merge-Text $body $isHtml
-        if (($subj + $body) -match '\{\{.+?\}\}') { $script:leftover = $true }
+        if (($subj + $body) -match $PH) { $script:leftover = $true }
         if ($isHtml) { $m.HTMLBody = $body } else { $m.Body = $body }
 
         if ($testTo) {
